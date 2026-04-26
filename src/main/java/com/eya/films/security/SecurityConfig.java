@@ -39,6 +39,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/addfil/**").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/updatefil/**").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/delfil/**").hasAuthority("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/image/upload").hasAnyAuthority("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/image/uplaodImageFilm/**").hasAuthority("ADMIN") 
+                        .requestMatchers(HttpMethod.DELETE, "/api/image/delete/**").hasAuthority("ADMIN")       
+                        .requestMatchers(HttpMethod.GET, "/api/image/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/image/**").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(new JWTAuthorizationFilter(),
                         UsernamePasswordAuthenticationFilter.class);

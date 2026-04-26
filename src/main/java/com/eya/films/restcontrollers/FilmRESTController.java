@@ -1,7 +1,11 @@
 package com.eya.films.restcontrollers;
+import java.io.IOException;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
 import com.eya.films.entities.Film;
 import com.eya.films.service.FilmService;
 
@@ -52,5 +56,11 @@ public class FilmRESTController {
 	  return filmService.findByNomFilmContains(nom); 
 	} 
 
+    @PostMapping("/image/uploadFS/{idFilm}")
+	public ResponseEntity<?> uploadImageFS(@RequestParam("image") MultipartFile file,
+	                                       @PathVariable("idFilm") Long idFilm) throws IOException {
+	    filmService.uploadImageFS(file, idFilm);
+	    return ResponseEntity.ok().build();
+	}
 
 }

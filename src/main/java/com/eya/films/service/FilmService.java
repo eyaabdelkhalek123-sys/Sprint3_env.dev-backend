@@ -1,6 +1,9 @@
 package com.eya.films.service;
 
-import java.util.List; 
+import java.io.IOException;
+import java.util.List;
+
+import org.springframework.web.multipart.MultipartFile;
 
 import com.eya.films.entities.Film;
 import com.eya.films.entities.Genre; 
@@ -20,5 +23,6 @@ public interface FilmService {
   List<Film> findByGenreIdGen(Long id); 
   List<Film> findByOrderByNomFilmAsc(); 
   List<Film> trierFilmsNomsRate();
+  public void uploadImageFS(MultipartFile file, Long idFilm) throws IOException;
   
 }
